@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Mesita · Mercado de Jesús, Valencia</title>
+<meta name="description" content="Embutidos, quesos, vinos, vermut y miel en el Mercado de Jesús, Valencia. Cajitas para compartir o regalar: pídelas por WhatsApp y paga por adelantado con Bizum o en el puesto.">
+<meta name="theme-color" content="#0000EE">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-tema="azul">
+
+<header class="cabecera">
+  <a href="#inicio" class="logo" aria-label="La Mesita, inicio"><span class="logo-m"></span></a>
+  <nav class="menu" aria-label="Principal">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#cajitas">Cajitas</a>
+    <a href="#tablitas">Tablitas</a>
+    <a href="#brindis">El brindis</a>
+    <a href="#bolsita">La bolsita</a>
+    <a href="#visitanos">Contacto</a>
+  </nav>
+  <button class="btn-menu" id="abrirMenu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menuMovil"><span></span><span></span><b class="burbuja" id="burbuja" hidden>0</b></button>
+  <button class="btn-cesta" id="abrirCesta" aria-label="Abrir la cestita"><span>Cestita</span><b id="contador">0</b></button>
+</header>
+
+<nav class="menu-movil" id="menuMovil" aria-label="Menú" hidden>
+  <button class="menu-cesta" id="menuCesta" type="button">Tu cestita <b id="contadorMovil">0</b></button>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#cajitas">Cajitas</a>
+  <a href="#tablitas">Tablitas</a>
+  <a href="#brindis">El brindis</a>
+  <a href="#bolsita">La bolsita</a>
+  <a href="#visitanos">Contacto</a>
+  <p class="menu-movil-pie">Mercado de Jesús · Puestos 43 y 44 · Valencia</p>
+</nav>
+
+<main>
+
+<!-- 1 · PORTADA -->
+<section class="portada" id="inicio" data-tema="azul">
+  <div class="portada-texto">
+    <h1 class="pila" aria-label="Los grandes momentos caben en una mesita">
+      <span class="ln ln1" data-lado="-1"><span>Los grandes</span></span>
+      <span class="ln ln2" data-lado="1"><span>momentos</span></span>
+      <span class="ln ln3" data-lado="-1"><span>caben en una</span></span>
+      <span class="ln ln4" data-lado="1"><span>mesita</span></span>
+    </h1>
+    <div class="portada-pie"><a href="#cajitas" class="btn btn-crema">Disfruta sin complicaciones</a></div>
+  </div>
+  <div class="tabla-zona" aria-hidden="true">
+    <img class="tabla" src="img/fotos/jamon-plato.png" alt="">
+  </div>
+</section>
+
+<!-- 2 · MANIFIESTO -->
+<section class="manifiesto" id="nosotros" data-tema="azul">
+  <img class="manif-fondo" src="img/fotos/paisaje.jpg" srcset="img/fotos/paisaje-m.jpg 1200w, img/fotos/paisaje.jpg 2400w" sizes="100vw" alt="" data-vel="-0.08">
+  <article class="papel aparece">
+    <p>No hace falta una gran mesa.<br>Ni mantel de lino, ni invitación formal.</p>
+    <p>El mejor momento cabe en un rincón del balcón, la encimera de la cocina, la pausa entre dos cosas, el brindis antes de la comida.</p>
+    <p>La Mesita nace de ahí.</p>
+    <p>De lo pequeño que se hace grande.<br>Del sabor que no necesita excusas.<br>De lo que se comparte sin ceremonia, pero con amor.</p>
+    <p>Somos de acá.</p>
+    <p>De los sabores que tienen historia, de los gestos simples que se repiten con cariño.</p>
+    <p>Porque los grandes momentos caben en una mesita.</p>
+  </article>
+</section>
+
+<!-- 3 · LO JUSTO PARA UN GRAN MOMENTO -->
+<section class="palabras" aria-label="Lo justo para un gran momento" data-tema="crema">
+  <div class="fila t-jamon" data-dir="-1"><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i></div>
+  <div class="fila t-queso-curado" data-dir="1"><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i></div>
+  <div class="fila t-aceitunas" data-dir="-1"><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i></div>
+  <div class="fila t-tomates" data-dir="1"><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i></div>
+  <div class="fila t-salchichon" data-dir="-1"><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i></div>
+  <div class="fila t-queso-azul" data-dir="1"><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i><span>Lo justo para un gran momento</span><i></i></div>
+</section>
+
+<!-- 3b · GALERÍA DEL PUESTO -->
+<section class="galeria" id="puesto" data-tema="crema" aria-label="Fotos del puesto">
+  <div class="galeria-cabeza"><h2>El puesto</h2><p>Mercado de Jesús · puestos 43 y 44</p></div>
+  <div class="tira"><div class="tira-pista" id="tira"></div></div>
+</section>
+
+<!-- 4 · CAJITAS -->
+<section class="cajitas" id="cajitas" data-tema="crema">
+  <div class="cajitas-cabeza">
+    <h2>Las cajitas</h2>
+    <p class="cajitas-intro">Productos del puesto, elegidos uno a uno. Elige la tuya, cambia lo que quieras y te la dejamos lista para recoger.</p>
+  </div>
+  <div class="llega">
+    <figure class="llega-foto llega-cerrada aparece">
+      <img src="img/fotos/cajita-caja.png" alt="La cajita de La Mesita cerrada, en caja de cartón con su etiqueta">
+      <figcaption>Cerrada</figcaption>
+    </figure>
+    <figure class="llega-foto llega-abierta aparece">
+      <img src="img/fotos/cajita-abierta.png" alt="La cajita de La Mesita abierta, con embutido, queso, miel, aceite y vino">
+      <figcaption>Abierta</figcaption>
+    </figure>
+  </div>
+  <div class="fichas" id="listaCajitas"></div>
+</section>
+
+<!-- 4c · LAS TABLITAS -->
+<section class="tablitas2" id="tablitas" data-tema="crema">
+  <header class="t2-cabeza">
+    <h2>Las tablitas</h2>
+  </header>
+  <div class="t2-elige" id="tElige" role="tablist" aria-label="Elige tu tablita"></div>
+  <div class="t2-escena"><div class="t2-plato" id="tPlato"></div></div>
+  <p class="t2-entradilla" id="tEntradilla"></p>
+  <ul class="ficha-lleva lleva-azul t2-lleva" id="tLleva"></ul>
+  <div class="t2-cartel">
+    <div class="t2-dato"><small>Pesa</small><b id="tPeso"></b><span>aprox.</span></div>
+    <div class="t2-dato t2-precio"><small>Cuesta</small><b id="tPrecio"></b><span id="tPrecioNota"></span></div>
+    <label class="t2-dato t2-opcion"><input type="checkbox" id="tPate"><span class="t2-check" aria-hidden="true"></span><span class="t2-op-txt"><small>Opcional</small><b>+ Paté de pato</b><span>Porción de 75 g · +1,60€ por tablita</span></span></label>
+    <div class="t2-dato t2-cant"><small>Cuántas</small><div class="cant"><button type="button" id="tMenos" aria-label="Una menos">−</button><b id="tCant">1</b><button type="button" id="tMas" aria-label="Una más">+</button></div></div>
+  </div>
+  <div class="pie-boton"><button class="btn btn-azul" type="button" id="tAnadir">Añadir a la cestita</button></div>
+</section>
+
+<!-- 4d · EL BRINDIS -->
+<section class="brindis" id="brindis" data-tema="crema">
+  <div class="brindis-cabeza">
+    <h2>El brindis</h2>
+    <p>Los vinos, vermuts y cavas que tenemos en el puesto. Para acompañar tu cajita o para llevar.</p>
+  </div>
+  <div class="botellas" id="listaBrindis"></div>
+  <div class="brindis-pie"><a class="btn btn-crema" href="https://wa.me/34665940987?text=%C2%A1Hola%2C%20La%20Mesita%21%20Quiero%20preguntar%20por%20los%20vinos%2C%20vermuts%20y%20cavas." target="_blank" rel="noopener">Pregúntanos por WhatsApp</a></div>
+</section>
+
+<!-- 4e · LA BOLSITA -->
+<section class="bolsita6" id="bolsita" data-tema="crema">
+  <article class="b6-ficha">
+    <div class="b6-texto">
+      <h2>La bolsita</h2>
+      <p>Una bolsa de papel pequeñita que llenas con lo mejor del puesto. Para un detalle, para un regalo o para darte un capricho.</p>
+      <ul class="ficha-lleva"><li>Aceite de oliva virgen extra 250 ml</li><li>Mermeladas</li><li>Miel</li><li>Caramelos de miel</li><li>Crema de queso de oveja</li><li>Pedacitos para dipear</li><li>Producto al vacío</li></ul>
+      <p class="b6-cabe"><b>Caben unas cuatro cosas.</b> Por ejemplo, un aceite y tres mermeladas, o tres mermeladas, unos caramelos y algo al vacío.</p>
+    </div>
+    <div class="b6-foto"><img src="img/recortes/bolsita.png" alt="Bolsa de papel de La Mesita con papel de seda azul" loading="lazy" data-vel="-0.05"></div>
+  </article>
+  <div class="pie-boton"><a class="btn btn-azul" id="bolsaPedir" href="https://wa.me/34665940987?text=%C2%A1Hola%2C%20La%20Mesita%21%20Me%20gustar%C3%ADa%20encargar%20una%20bolsita.%20%C2%BFMe%20ayud%C3%A1is%20a%20montarla%3F" target="_blank" rel="noopener">Encarga tu bolsita</a></div>
+</section>
+
+<!-- 5 · CÓMO PEDIR (mosaico de texturas) -->
+<section class="mosaico" id="como" data-tema="crema">
+  <div class="mosaico-fijo">
+    <div class="teselas">
+      <div class="tesela"><img src="img/texturas/queso-curado.jpg" alt=""></div>
+      <div class="tesela"><img src="img/texturas/jamon.jpg" alt=""></div>
+      <div class="tesela"><img src="img/texturas/aceitunas.jpg" alt=""></div>
+      <div class="tesela"><img src="img/texturas/salchichon.jpg" alt=""></div>
+      <div class="tesela"><img src="img/texturas/queso-azul.jpg" alt=""></div>
+      <div class="tesela"><img src="img/texturas/tomates.jpg" alt=""></div>
+    </div>
+    <article class="cartel" id="cartel">
+      <span class="celo c-1"></span><span class="celo c-2"></span>
+      <h2>Cómo pedir</h2>
+      <ol class="pasos">
+        <li><b>1</b><div><h3>Elige tu cajita</h3><p>Escoge vino y miel, y añade una mermelada artesana si te apetece.</p></div></li>
+        <li><b>2</b><div><h3>Mándanos el pedido</h3><p>Se abre WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo.</p></div></li>
+        <li><b>3</b><div><h3>Paga y recoge</h3><p>Paga por adelantado por Bizum con tu código de pedido, o en el puesto en efectivo o con tarjeta. Con el pago recibido, tu pedido queda confirmado.</p></div></li>
+      </ol>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<div class="hoja">
+<!-- 6 · VISÍTANOS -->
+<section class="visitanos" id="visitanos" data-tema="azul">
+  <div class="visitanos-texto">
+    <h2>Visítanos</h2>
+    <dl class="datos">
+      <div><dt>Dónde</dt><dd>Mercado de Jesús<br>Puestos 43 y 44 · Valencia</dd></div>
+      <div><dt>Cuándo</dt><dd>Lunes a sábado<br>8:00 a 14:30</dd></div>
+      <div><dt>Llama</dt><dd><a href="tel:+34665940987">+34 665 940 987</a></dd></div>
+      <div><dt>Escribe</dt><dd><a href="mailto:hola@lamesita.es">hola@lamesita.es</a></dd></div>
+    </dl>
+  </div>
+  <a class="mapa" id="mapa" href="https://www.google.com/maps/dir//Mercado+Municipal+de+Jes%C3%BAs+-+Patraix,+Jes%C3%BAs,+46007+Valencia/@39.454811,-0.3654215,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0xd604faf9064664b:0xa0ffcb3e23a9a0b2!2m2!1d-0.3885811!2d39.4599901" target="_blank" rel="noopener">
+    <svg class="mapa-pin" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 2C10 2 3 9.5 3 19c0 12 17 31 17 31s17-19 17-31C37 9.5 30 2 20 2z"/><circle cx="20" cy="19" r="6.5"/></svg>
+    <b>Mercado de Jesús</b>
+    <span>Puestos 43 y 44<br>Calle Jesús s/n · 46007 Valencia</span>
+    <i>Abrir en Google Maps ↗</i>
+  </a>
+  <div class="botones visitanos-botones">
+      <a class="btn btn-crema" id="btnMapa" href="https://www.google.com/maps/dir//Mercado+Municipal+de+Jes%C3%BAs+-+Patraix,+Jes%C3%BAs,+46007+Valencia/@39.454811,-0.3654215,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0xd604faf9064664b:0xa0ffcb3e23a9a0b2!2m2!1d-0.3885811!2d39.4599901" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn btn-linea" id="btnWa" href="https://wa.me/34665940987" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+</section>
+
+
+<footer class="pie" data-tema="azul">
+  <span class="ilu i-brindis" aria-hidden="true"></span>
+  <span class="logo-m logo-pie" aria-hidden="true"></span>
+  <div class="pie-fila">
+    <nav class="pie-enlaces" aria-label="Redes y legal">
+      <a href="https://www.instagram.com/lamesita.valencia" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@lamesita.valencia" target="_blank" rel="noopener">TikTok</a>
+      <a href="aviso-legal.html">Aviso legal</a>
+      <a href="privacidad.html">Privacidad</a>
+      <a href="condiciones.html">Condiciones de venta</a>
+    </nav>
+  </div>
+</footer>
+</div>
+
+<!-- VENTANA DE CAJITA -->
+<dialog class="ventana" id="ventanaCajita" aria-labelledby="vTitulo">
+  <form method="dialog" class="ventana-cuerpo" id="formCajita">
+    <div class="ventana-cabeza" id="vCabeza">
+      <div><h2 id="vTitulo">Cajita</h2></div>
+      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    </div>
+    <div class="ventana-scroll" id="vContenido"></div>
+    <div class="ventana-pie">
+      <p class="total">Total <b id="vTotal">0€</b></p>
+      <button type="submit" class="btn btn-azul" id="vAnadir">Añadir a la cestita</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- CESTA -->
+<div class="velo" id="velo" hidden></div>
+<aside class="cesta" id="cesta" aria-label="Tu cestita" aria-hidden="true">
+  <div class="cesta-cabeza"><h2>Tu cestita</h2><button class="cerrar" id="cerrarCesta" aria-label="Cerrar la cestita">✕</button></div>
+  <div class="cesta-scroll">
+    <ul class="cesta-lista" id="cestaLista"></ul>
+    <div class="cesta-vacia" id="cestaVacia">
+      <span class="ilu i-cesta ilu-vacia" aria-hidden="true"></span>
+      <p>Tu cestita está vacía.</p>
+      <a href="#cajitas" class="btn btn-azul" data-cerrar-cesta>Ver las cajitas</a>
+    </div>
+    <form class="cesta-form" id="cestaForm" novalidate>
+      <label>Tu nombre <span class="obl" aria-hidden="true">*</span><input name="nombre" id="cNombre" autocomplete="name" required aria-required="true"></label>
+      <label>¿Qué día vienes a recogerla? <span class="obl" aria-hidden="true">*</span><input type="date" name="dia" id="cDia" required aria-required="true" aria-describedby="cDiaAyuda"></label>
+      <p class="ayuda" id="cDiaAyuda">Preparamos cada cajita con un día de antelación como mínimo, así que puedes recogerla a partir de mañana. Te esperamos en el puesto en nuestro horario: de lunes a sábado, de 8:00 a 14:30. ¿Prefieres que te la enviemos? Escríbenos por WhatsApp y lo vemos juntos.</p>
+      <label>¿Es para alguien especial? <span class="opc">(opcional)</span>
+        <span class="etiqueta-para"><span>Esta cajita es para:</span><input name="para" id="cPara" maxlength="40" placeholder="Nombre" autocomplete="off"></span>
+      </label>
+      <p class="ayuda">Lo escribimos a mano en la etiqueta de la caja.</p>
+      <label class="check"><input type="checkbox" id="cAcepto" required><span>He leído las <a href="condiciones.html" target="_blank">condiciones de venta</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span></label>
+      <p class="obl-nota">* Campos obligatorios</p>
+      <p class="error" id="cError" role="alert"></p>
+    </form>
+  </div>
+  <div class="cesta-pie" id="cestaPie">
+    <p class="total">Total <b id="cTotal">0€</b></p>
+    <button class="btn btn-azul btn-ancho" id="enviarPedido">Confirmar pedido por WhatsApp</button>
+    <p class="pago-info">Se paga por adelantado: por Bizum, o en el puesto en efectivo o con tarjeta. El pedido se confirma al recibir el pago.</p>
+  </div>
+  <div class="cesta-ok" id="cestaOk" hidden>
+    <h3>¡Gracias!</h3>
+    <p>Si WhatsApp no se ha abierto, <a id="okEnlace" href="#" target="_blank" rel="noopener">pulsa aquí para enviarlo</a>.</p>
+    <div class="bizum">
+      <p>Haz un <b>Bizum</b> de <b id="okTotal"></b> al</p>
+      <p class="bizum-num" id="okBizum"></p>
+      <p>con el concepto <b id="okConcepto"></b></p>
+      <button class="btn btn-linea" id="copiarBizum">Copiar número</button>
+    </div>
+    <p class="pago-info">Tu pedido queda confirmado cuando recibimos el pago. También puedes pagarlo antes en el puesto, en efectivo o con tarjeta.</p>
+    <button class="btn btn-azul btn-ancho" id="nuevoPedido">Hecho</button>
+  </div>
+</aside>
+
+<script src="js/productos.js"></script>
+<script src="js/tienda.js"></script>
+</body>
+</html>
