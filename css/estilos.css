@@ -36,8 +36,8 @@ p{margin:0 0 .8em}
 
 /* ilustraciones a pincel, una tinta */
 .ilu{display:block;background:var(--c,var(--acento));-webkit-mask:var(--im) center/contain no-repeat;mask:var(--im) center/contain no-repeat;transition:background-color .7s}
-.i-amigos{--im:url(../img/ilustraciones/mesa-amigos.png);aspect-ratio:410/330}
-.i-cesta{--im:url(../img/ilustraciones/cesta.png);aspect-ratio:1.038}
+.i-amigos{--im:url(../img/ilustraciones/mesa-amigos.webp);aspect-ratio:410/330}
+.i-cesta{--im:url(../img/ilustraciones/cesta.webp);aspect-ratio:1.038}
 
 /* etiqueta de foto provisional */
 .pendiente{position:absolute;z-index:4;left:50%;bottom:10%;transform:translateX(-50%) rotate(-2deg);width:max-content;max-width:86%;
@@ -77,12 +77,12 @@ p{margin:0 0 .8em}
 .papel p{margin:0 0 1.05em}.papel p:last-child{margin:0}
 .p-manif{bottom:12%}
 
-.t-jamon{background-image:url(../img/texturas/jamon.jpg)}
-.t-queso-curado{background-image:url(../img/texturas/queso-curado.jpg)}
-.t-aceitunas{background-image:url(../img/texturas/aceitunas.jpg)}
-.t-tomates{background-image:url(../img/texturas/tomates.jpg)}
-.t-salchichon{background-image:url(../img/texturas/salchichon.jpg)}
-.t-queso-azul{background-image:url(../img/texturas/queso-azul.jpg)}
+.t-jamon{background-image:url(../img/texturas/jamon.webp)}
+.t-queso-curado{background-image:url(../img/texturas/queso-curado.webp)}
+.t-aceitunas{background-image:url(../img/texturas/aceitunas.webp)}
+.t-tomates{background-image:url(../img/texturas/tomates.webp)}
+.t-salchichon{background-image:url(../img/texturas/salchichon.webp)}
+.t-queso-azul{background-image:url(../img/texturas/queso-azul.webp)}
 
 /* ============ 4 · CAJITAS ============ */
 .cajitas{padding:clamp(30px,5vw,70px) max(4vw,16px) clamp(40px,6vw,90px)}
@@ -354,7 +354,7 @@ select,input,textarea{font:16px var(--s);color:var(--negro);background:var(--pap
 /* v9: foto del puesto y brindis en el pie */
 .visitanos-foto{border:0;padding:0;margin:0;overflow:hidden;border-radius:12px;aspect-ratio:4/5;box-shadow:0 30px 60px -28px rgba(0,0,0,.6)}
 .visitanos-foto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.i-brindis{--im:url(../img/ilustraciones/brindis-tabla.png);aspect-ratio:725/672;width:min(380px,62vw);margin:clamp(24px,4vw,48px) auto 0}
+.i-brindis{--im:url(../img/ilustraciones/brindis-tabla.webp);aspect-ratio:725/672;width:min(380px,62vw);margin:clamp(24px,4vw,48px) auto 0}
 .pie-fila{justify-content:center;margin-top:clamp(20px,3vw,36px)}
 @media (max-width:900px){ .visitanos-foto{aspect-ratio:4/5;max-width:460px} }
 .pie-enlaces{justify-content:center}
@@ -394,7 +394,7 @@ select,input,textarea{font:16px var(--s);color:var(--negro);background:var(--pap
 /* v17 */
 .llega{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1240px}
 .visitanos-ilu{display:grid;place-items:center}
-.i-mercado{--im:url(../img/ilustraciones/mercado-jesus.png);aspect-ratio:412/324;width:min(100%,560px);--c:var(--crema)}
+.i-mercado{--im:url(../img/ilustraciones/mercado-jesus.webp);aspect-ratio:412/324;width:min(100%,560px);--c:var(--crema)}
 @media (max-width:900px){ .llega{grid-template-columns:1fr 1fr} .visitanos-ilu{order:-1} .i-mercado{width:min(86%,420px)} }
 /* v18: mapa y espacio con el pie */
 .visitanos{min-height:0;padding-bottom:clamp(50px,6vw,90px);align-items:center}
@@ -1097,3 +1097,22 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(0,0,238,.35);outl
 .manif-fondo{-webkit-mask:linear-gradient(transparent 6%,#000 17%);mask:linear-gradient(transparent 6%,#000 17%);filter:none;mix-blend-mode:normal;opacity:1}
 .manifiesto::before,.manifiesto::after{display:none}
 .menu a{white-space:nowrap}
+/* v87 · galería del puesto: la mueve la persona (dedo, trackpad o flechas) */
+.tira{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,16px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tira::-webkit-scrollbar{display:none}
+.tira-pista{animation:none;padding:0 max(4vw,16px)}
+.tira-item{scroll-snap-align:start}
+.galeria-cabeza{align-items:flex-end}
+.tira-flechas{display:flex;gap:10px}
+.tira-flechas button{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--azul);background:transparent;color:var(--azul);font:700 20px/1 var(--s);cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.tira-flechas button:hover:not(:disabled){background:var(--azul);color:var(--crema)}
+.tira-flechas button:disabled{opacity:.3;cursor:default}
+@media (hover:none){ .tira-flechas{display:none} }
+/* v87 · la cestita cerrada ya no ensancha la página en móvil */
+.cesta{transform:none;clip-path:inset(0 0 0 100%);visibility:hidden;transition:clip-path .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s}
+.cesta.abierta{clip-path:inset(0);visibility:visible;transition:clip-path .38s cubic-bezier(.2,.8,.2,1),visibility 0s}
+/* v87 · nada se sale por los lados en móvil */
+.palabras{overflow:hidden}
+section,footer{overflow-x:clip}
+.t2-opcion{position:relative}
+.t2-opcion input{width:1px;height:1px;left:0;top:0;margin:0}
