@@ -188,14 +188,23 @@
     }).join("");
   }
 
-  /* ---------- galería del puesto (tira que se mueve sola) ---------- */
+  /* ---------- galería del puesto: se desliza con el dedo (o con las flechas) ---------- */
   const tira = $("#tira");
   if (tira) {
-    const fotos = D.fotosPuesto || [];
-    const uno = fotos.map((v) => v.src
-      ? `<figure class="tira-item" style="aspect-ratio:${esc(v.formato || "4/5")}"><img src="${esc(v.src)}" alt="${esc(v.alt || "")}" loading="lazy"></figure>`
-      : `<figure class="tira-item tira-vacia"><span class="pendiente">Provisional · aquí va: ${esc(v.pendiente)}</span></figure>`).join("");
-    tira.innerHTML = uno + uno.replace(/<figure /g, '<figure aria-hidden="true" ');
+    const fotos = (D.fotosPuesto || []).filter((v) => v.src);
+    tira.innerHTML = fotos.map((v) =>
+      `<figure class="tira-item" style="aspect-ratio:${esc(v.formato || "4/5")}"><img src="${esc(v.src)}" alt="${esc(v.alt || "")}" loading="lazy"></figure>`).join("");
+    const caja = tira.parentElement;
+    const paso = () => Math.max(260, caja.clientWidth * 0.8);
+    $("#tiraAnt").addEventListener("click", () => caja.scrollBy({ left: -paso(), behavior: "smooth" }));
+    $("#tiraSig").addEventListener("click", () => caja.scrollBy({ left: paso(), behavior: "smooth" }));
+    const flechas = () => {
+      $("#tiraAnt").disabled = caja.scrollLeft < 8;
+      $("#tiraSig").disabled = caja.scrollLeft + caja.clientWidth > caja.scrollWidth - 8;
+    };
+    caja.addEventListener("scroll", flechas, { passive: true });
+    window.addEventListener("resize", flechas);
+    setTimeout(flechas, 300);
   }
 
   /* ---------- ventana de configuración ---------- */

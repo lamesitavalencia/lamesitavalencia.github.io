@@ -34,25 +34,25 @@ window.LM = {
 
   /* Fotos del puesto para el carrusel. Las que tienen "pendiente" son huecos por rellenar. */
   fotosPuesto: [
-    { src: "img/fotos/mostrador-frontal.jpg", alt: "El mostrador de La Mesita de frente, con embutidos, quesos y vino", formato: "4/3" },
-    { src: "img/fotos/mostrador-lateral.jpg", alt: "El puesto de La Mesita visto de lado, con el cartel y la ilustración", formato: "4/5" },
-    { src: "img/fotos/mostrador-vitrina.jpg", alt: "La vitrina de jamón, embutidos y quesos de La Mesita", formato: "4/5" },
-    { src: "img/fotos/puesto.jpg", alt: "El puesto de La Mesita en el Mercado de Jesús", formato: "4/5" }
+    { src: "img/fotos/mostrador-frontal.webp", alt: "El mostrador de La Mesita de frente, con embutidos, quesos y vino", formato: "4/3" },
+    { src: "img/fotos/mostrador-lateral.webp", alt: "El puesto de La Mesita visto de lado, con el cartel y la ilustración", formato: "4/5" },
+    { src: "img/fotos/mostrador-vitrina.webp", alt: "La vitrina de jamón, embutidos y quesos de La Mesita", formato: "4/5" },
+    { src: "img/fotos/puesto.webp", alt: "El puesto de La Mesita en el Mercado de Jesús", formato: "4/5" }
   ],
 
-  /* El brindis: rellena uva y sabor cuando los tengas. foto: "img/fotos/vinos/xxx.png" */
+  /* El brindis: rellena uva y sabor cuando los tengas. foto: "img/fotos/vinos/xxx.webp" */
   /* precio: lo que cuesta la botella. La cajita incluye un Luna Lunera (5,40 €);
      si eligen otra, se suma la diferencia. Deja precio: null si aún no lo sabes (no se podrá elegir). */
   precioIncluido: 5.40,
   brindis: [
-    { nombre: "Luna Lunera", detalle: "Tinto", precio: 5.40, tipo: "Vino tinto ecológico", uva: "Tempranillo y Syrah", sabor: "", foto: "img/vinos/luna-tinto.png" },
-    { nombre: "Luna Lunera", detalle: "Blanco", precio: 5.40, tipo: "Vino blanco ecológico", uva: "Sauvignon Blanc", sabor: "", foto: "img/vinos/luna-blanco.png" },
-    { nombre: "Vermut Serranilla", detalle: "Rojo", precio: 6.90, tipo: "Vermut tinto", grado: "15 %", formato: "70 cl", sabor: "Macerado con una selección cuidadosa de hierbas. Servir frío, ideal como aperitivo.", bodega: "Bodegas Utielanas", foto: "img/vinos/vermut-rojo.png" },
-    { nombre: "Vermut Serranilla", detalle: "Blanco", precio: 6.90, tipo: "Vermut blanco", grado: "15 %", formato: "70 cl", sabor: "Vino de gran calidad macerado con una selección cuidadosa de hierbas. Servir frío, ideal como aperitivo.", bodega: "Bodegas Utielanas", foto: "img/vinos/vermut-blanco.png" },
-    { nombre: "Estrella de Murviedro", detalle: "Frizzante rosé", precio: 5.90, tipo: "Frizzante", grado: "7,5 %", formato: "75 cl", sabor: "Afrutado, de viñedos mediterráneos.", bodega: "Bodegas Murviedro", foto: "img/vinos/frizzante-rose.png" },
-    { nombre: "Arts de Luna", detalle: "Brut Rosé", precio: 6.90, tipo: "Cava ecológico y vegano", grado: "12 %", formato: "75 cl", sabor: "", bodega: "Bodegas Murviedro", foto: "img/vinos/arts-brut-rose.png" },
-    { nombre: "Arts de Luna", detalle: "Brut", precio: 6.90, tipo: "Cava ecológico y vegano", grado: "11,5 %", formato: "75 cl", sabor: "D.O. Cava de guarda.", bodega: "Bodegas Murviedro", foto: "img/vinos/arts-brut.png" },
-    { nombre: "Arts de Luna", detalle: "Brut Nature", precio: 7.40, tipo: "Cava ecológico y vegano", grado: "11,5 %", formato: "75 cl", sabor: "D.O. Cava de guarda. Sin azúcar añadido.", bodega: "Bodegas Murviedro", foto: "img/vinos/arts-brut-nature.png" }
+    { nombre: "Luna Lunera", detalle: "Tinto", precio: 5.40, tipo: "Vino tinto ecológico", uva: "Tempranillo y Syrah", sabor: "", foto: "img/vinos/luna-tinto.webp" },
+    { nombre: "Luna Lunera", detalle: "Blanco", precio: 5.40, tipo: "Vino blanco ecológico", uva: "Sauvignon Blanc", sabor: "", foto: "img/vinos/luna-blanco.webp" },
+    { nombre: "Vermut Serranilla", detalle: "Rojo", precio: 6.90, tipo: "Vermut tinto", grado: "15 %", formato: "70 cl", sabor: "Macerado con una selección cuidadosa de hierbas. Servir frío, ideal como aperitivo.", bodega: "Bodegas Utielanas", foto: "img/vinos/vermut-rojo.webp" },
+    { nombre: "Vermut Serranilla", detalle: "Blanco", precio: 6.90, tipo: "Vermut blanco", grado: "15 %", formato: "70 cl", sabor: "Vino de gran calidad macerado con una selección cuidadosa de hierbas. Servir frío, ideal como aperitivo.", bodega: "Bodegas Utielanas", foto: "img/vinos/vermut-blanco.webp" },
+    { nombre: "Estrella de Murviedro", detalle: "Frizzante rosé", precio: 5.90, tipo: "Frizzante", grado: "7,5 %", formato: "75 cl", sabor: "Afrutado, de viñedos mediterráneos.", bodega: "Bodegas Murviedro", foto: "img/vinos/frizzante-rose.webp" },
+    { nombre: "Arts de Luna", detalle: "Brut Rosé", precio: 6.90, tipo: "Cava ecológico y vegano", grado: "12 %", formato: "75 cl", sabor: "", bodega: "Bodegas Murviedro", foto: "img/vinos/arts-brut-rose.webp" },
+    { nombre: "Arts de Luna", detalle: "Brut", precio: 6.90, tipo: "Cava ecológico y vegano", grado: "11,5 %", formato: "75 cl", sabor: "D.O. Cava de guarda.", bodega: "Bodegas Murviedro", foto: "img/vinos/arts-brut.webp" },
+    { nombre: "Arts de Luna", detalle: "Brut Nature", precio: 7.40, tipo: "Cava ecológico y vegano", grado: "11,5 %", formato: "75 cl", sabor: "D.O. Cava de guarda. Sin azúcar añadido.", bodega: "Bodegas Murviedro", foto: "img/vinos/arts-brut-nature.webp" }
   ],
 
   /* Extras que se pueden añadir a algunas cajitas */
@@ -68,21 +68,21 @@ window.LM = {
       nombre: "Crema de queso de oveja",
       detalle: "Queso curado de oveja y aceite de oliva virgen. Nada más. Intensa y untable, para mojar pan o pedacitos.",
       precio: 8,
-      foto: "img/fotos/crema-queso.png"
+      foto: "img/fotos/crema-queso.webp"
     },
     {
       id: "pedacitos",
       nombre: "Pedacitos de pipas 160 g",
       detalle: "Palitos crujientes hechos a mano, perfectos para dipear.",
       precio: 1.9,
-      foto: "img/fotos/pedacitos.png"
+      foto: "img/fotos/pedacitos.webp"
     },
     {
       id: "caramelos",
       nombre: "Caramelos artesanos de miel 100 g",
       detalle: "Con un 50% de miel, de la Apícola Perpiñán Grau.",
       precio: 3,
-      foto: "img/fotos/caramelos.png",
+      foto: "img/fotos/caramelos.webp",
       opciones: ["Miel", "Miel con limón", "Miel y eucalipto"]
     },
     {
@@ -91,7 +91,7 @@ window.LM = {
       detalle: "100% natural, sin conservantes ni aditivos. Hecha a mano en vivienda privada.",
       aviso: "* Sabores sujetos a disponibilidad. Si no tenemos el que eliges, te enviamos las opciones por WhatsApp.",
       precio: 3,
-      foto: "img/fotos/mermeladas-1.jpg",
+      foto: "img/fotos/mermeladas-1.webp",
       opciones: ["Arándanos", "Calabaza", "Cereza", "Ciruela amarilla", "Ciruela roja", "Frambuesa", "Fresa",
         "Frutas variadas", "Grosella roja", "Higo", "Kiwi", "Limón con jengibre", "Mango", "Manzana con canela",
         "Mix de frutos rojos", "Mora", "Naranja", "Pera", "Piña", "Ruibarbo", "Tomate"]
@@ -109,7 +109,7 @@ window.LM = {
       precio: 42,
       peso: "1,3 kg",
       color: "#0000EE", tinta: "#F9F2DE",
-      foto: "img/fotos/tablita.png",
+      foto: "img/fotos/tablita.webp",
       entradilla: "Embutidos ibéricos, jamón y quesos del puesto, cortados al momento y montados a mano. Llega lista para el centro de la mesa: en Nochebuena, en un cumpleaños o un sábado cualquiera.",
       lleva: ["Jamón serrano", "Lomo de campo ibérico", "Chorizo ibérico", "Salchichón ibérico", "Queso brie", "Queso de trufa",
         "Queso de ajo negro", "Queso semicurado de mezcla", "Rulo de cabra con papaya y piña", "Bolitas de queso de cabra rellenas de higo",
@@ -144,13 +144,13 @@ window.LM = {
   cajitas: [
     {
       id: "aperitivo",
-      textura: "img/texturas/aceitunas.jpg",
+      textura: "img/texturas/aceitunas.webp",
       nombre: "Cajita Aperitivo",
       nota: "para abrir el apetito",
       precio: 38.5,
       incluye: "Vermut Serranilla",
       color: "#6E6C26", tinta: "#F9F2DE",
-      ilustracion: "img/ilustraciones/vermut.png",
+      ilustracion: "img/ilustraciones/vermut.webp",
       descripcion: "Jamón, queso, fuet y un vermut. Lo justo para empezar sin prisa.",
       productos: [
         { nombre: "Jamón serrano 200 g" },
@@ -165,12 +165,12 @@ window.LM = {
     },
     {
       id: "picada",
-      textura: "img/texturas/salchichon.jpg",
+      textura: "img/texturas/salchichon.webp",
       nombre: "Cajita Picada",
       nota: "embutido, para dos",
       precio: 37,
       color: "#A1312C", tinta: "#F9F2DE",
-      ilustracion: "img/ilustraciones/embutido.png",
+      ilustracion: "img/ilustraciones/embutido.webp",
       descripcion: "Ibéricos, dos quesos con carácter y vino. Para compartir.",
       productos: [
         { nombre: "Salchichón ibérico 200 g" },
@@ -185,12 +185,12 @@ window.LM = {
     },
     {
       id: "quesos",
-      textura: "img/texturas/queso-curado.jpg",
+      textura: "img/texturas/queso-curado.webp",
       nombre: "Cajita Quesos",
       nota: "para picar sin prisa",
       precio: 38,
       color: "#ECAD4D", tinta: "#1A1A1A",
-      ilustracion: "img/ilustraciones/tabla-quesos.png",
+      ilustracion: "img/ilustraciones/tabla-quesos.webp",
       descripcion: "Cinco quesos, membrillo, miel y un tinto para acompañar.",
       productos: [
         { nombre: "Para el brindis", brindis: true },
@@ -206,12 +206,12 @@ window.LM = {
     },
     {
       id: "propia",
-      textura: "img/texturas/tomates.jpg",
+      textura: "img/texturas/tomates.webp",
       nombre: "Haz tu propia cajita",
       nota: "tú eliges qué lleva",
       precio: 42,
       color: "#0000EE", tinta: "#F9F2DE",
-      ilustracion: "img/ilustraciones/cesta.png",
+      ilustracion: "img/ilustraciones/cesta.webp",
       descripcion: "Elige una botella de base y 6 productos del puesto.",
       propia: true,
       elegir: 6,
