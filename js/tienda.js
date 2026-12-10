@@ -193,6 +193,7 @@
   if (evBtn) evBtn.href = "https://wa.me/" + A.whatsapp + "?text=" + encodeURIComponent(
     "¡Hola, La Mesita! Me gustaría organizar un evento con vosotros.\n\nTipo de evento: \nFecha: \nNúmero de invitados: \nPresupuesto aproximado: \nEstilo que me gustaría: ");
 
+
   /* ---------- galería del puesto: se desliza con el dedo (o con las flechas) ---------- */
   const tira = $("#tira");
   if (tira) {
