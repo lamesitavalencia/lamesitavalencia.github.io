@@ -1116,3 +1116,111 @@ input:focus,textarea:focus,select:focus{outline:3px solid rgba(0,0,238,.35);outl
 section,footer{overflow-x:clip}
 .t2-opcion{position:relative}
 .t2-opcion input{width:1px;height:1px;left:0;top:0;margin:0}
+/* ===== v88 · TU EVENTO ===== */
+.evento{max-width:1240px;margin:0 auto;padding:clamp(80px,10vw,140px) max(4vw,16px);text-align:center;color:var(--crema)}
+.ev-kicker{font:700 clamp(11px,1.1vw,14px) var(--s);text-transform:uppercase;letter-spacing:.14em;opacity:.85;margin:0 0 14px}
+.evento h2{font-size:clamp(64px,15vw,230px);line-height:.85;color:var(--crema);margin:0}
+.ev-ilu{--c:var(--crema);width:min(520px,82vw);margin:clamp(20px,3vw,36px) auto 0}
+.ev-entradilla{max-width:36em;margin:clamp(24px,3vw,40px) auto 0;font-size:clamp(17px,1.5vw,21px);line-height:1.55}
+.ev-claves{list-style:none;padding:0;margin:clamp(36px,5vw,64px) auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);text-align:left}
+.ev-claves li{background:var(--crema);color:var(--negro);border-radius:22px;padding:clamp(22px,2.4vw,32px)}
+.ev-claves span{font:400 clamp(30px,3vw,42px)/1 var(--g);color:var(--azul)}
+.ev-claves h3{font:400 clamp(22px,2.1vw,30px)/1.05 var(--g);text-transform:uppercase;color:var(--azul);margin:12px 0 10px}
+.ev-claves p{margin:0;font-size:16px;line-height:1.5}
+.evento .pie-boton{margin-top:clamp(36px,4vw,52px)}
+.ev-nota{font-size:14px;opacity:.8;margin:14px 0 0}
+@media (max-width:820px){ .ev-claves{grid-template-columns:1fr} }
+/* v89 · Tu evento siempre en azul, aunque cambie el color de la página al pasar */
+.evento{max-width:none;background:var(--azul);color:var(--crema);padding-inline:max(4vw,16px,calc((100% - 1240px)/2))}
+.evento h2,.evento .ev-kicker,.evento .ev-entradilla,.evento .ev-nota{color:var(--crema)}
+.evento .ilu{--c:var(--crema);background:var(--crema)}
+.evento .btn{background:var(--crema);color:var(--azul);border-color:var(--crema)}
+/* v90 · cada sección pinta su propio fondo: al pasar de una a otra nada cambia de color ni se pierde */
+section[data-tema="crema"]{background:var(--crema)}
+section[data-tema="azul"]{background:var(--azul)}
+.tablitas2,.bolsita6{max-width:none;padding-inline:max(4vw,16px,calc((100% - 1240px)/2))}
+.ev-kicker{margin:18px 0 0}
+section.brindis{background:var(--azul)}
+/* v91 · Cómo pedir va justo después de las cajitas; Visítanos ya no se monta encima */
+.mosaico{height:230svh}
+.hoja{margin-top:0;border-radius:0;box-shadow:none}
+@media (max-width:900px){ .mosaico{height:auto} }
+/* ===== v93 · portada móvil: la frase se abre y el plato entra en medio, a pantalla completa ===== */
+@media (max-width:900px){
+  .portada{--plato:min(calc(100vw - 20px),50svh);display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"todo";align-content:center;justify-items:center;
+    min-height:100svh;padding:calc(var(--cab) + 10px) 10px calc(clamp(28px,5svh,48px) + 70px);position:relative}
+  .portada-texto{display:contents}
+  .pila{grid-area:todo;--u:calc((100vw - 20px) / 92);text-align:center;align-self:center}
+  .ln2{margin-bottom:calc(var(--plato) * .66)}
+  .tabla-zona{grid-area:todo;position:relative;left:auto;top:auto;translate:0 calc(var(--u) * -1.5);align-self:center;justify-self:center;width:var(--plato);margin:0;z-index:2}
+  .tabla{width:100%}
+}
+@media (max-width:900px){
+  .portada{--plato:min(calc(100vw + 10px),54svh)}
+  .ln{line-height:.95}
+  .ln2{margin-bottom:calc(var(--plato) * .84)}
+  .tabla-zona{translate:0 calc(var(--u) * -2.5)}
+}
+@media (max-width:900px){
+  .ln2{margin-bottom:calc(var(--plato) * .96)}
+  .tabla-zona{translate:0 calc(var(--u) * -5.5)}
+}
+@media (max-width:900px){ .portada{--plato:min(calc(100vw + 10px),calc(100svh - 360px))} }
+/* ===== v94 · portada móvil: plato como antes y la frase en 5 líneas grandes ===== */
+@media (max-width:900px){
+  .portada{--W:calc(100vw - 24px);--plato:min(60vw,32svh);padding-inline:12px}
+  .pila{--u:0px;white-space:normal}
+  .ln{line-height:.9}
+  .ln1{font-size:calc(var(--W) * .1237)}
+  .ln2{font-size:calc(var(--W) * .1517);margin-bottom:calc(var(--plato) * .86)}
+  .ln3{font-size:1px}
+  .ln3 .p1,.ln3 .p2{display:block;line-height:.9}
+  .ln3 .p1{font-size:calc(var(--W) * .2624)}
+  .ln3 .p2{font-size:calc(var(--W) * .2446)}
+  .ln4{font-size:calc(var(--W) * .2324)}
+  .tabla-zona{width:var(--plato);translate:0 calc(var(--W) * -.215)}
+}
+@media (max-width:900px){ .tabla-zona{translate:0 calc(var(--W) * -.185)} }
+/* v95 · portada → manifiesto: el cielo nace del azul sin línea */
+.manif-fondo{-webkit-mask:linear-gradient(transparent 0,transparent 13%,rgba(0,0,0,.35) 20%,rgba(0,0,0,.8) 27%,#000 33%);mask:linear-gradient(transparent 0,transparent 13%,rgba(0,0,0,.35) 20%,rgba(0,0,0,.8) 27%,#000 33%)}
+/* v96 · galería sin flechas: se desliza con el dedo, el trackpad o arrastrando con el ratón */
+.tira-flechas{display:none}
+.tira{cursor:grab}
+.tira.arrastrando{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+.tira img{user-select:none;-webkit-user-drag:none}
+.tira{user-select:none;-webkit-user-select:none}
+/* v99 · El puesto: una sola foto grande, entera, sin título */
+.puesto-grande{padding:clamp(40px,6vw,90px) max(4vw,16px,calc((100% - 1400px)/2))}
+.puesto-grande figure{margin:0;border-radius:clamp(16px,2vw,28px);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,40,.35)}
+.puesto-grande img{display:block;width:100%;height:auto}
+@media (max-width:820px){ .puesto-grande{padding:28px 12px} .puesto-grande figure{border-radius:14px} }
+.puesto-grande figure{max-width:min(100%,calc(86svh * 1.422));margin-inline:auto}
+/* v101 · gildas en la cestita */
+.gildas{margin:6px 0 22px;padding:18px;border:2px dashed var(--azul);border-radius:16px}
+.gildas h3{font:400 20px/1.1 var(--g);text-transform:uppercase;color:var(--azul);margin:0 0 12px}
+.gilda{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:8px 0}
+.gilda + .gilda{border-top:1px solid rgba(0,0,238,.15)}
+.gilda img{width:52px;height:60px;object-fit:contain}
+.gilda-txt{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.gilda-txt span{font-size:13px;opacity:.7}
+.gilda .cant button:disabled{opacity:.3;cursor:default}
+/* v102 · ventana de gildas al añadir una tablita */
+.gpop{position:fixed;inset:0;z-index:300;background:rgba(0,0,40,.55);display:grid;place-items:center;padding:16px;animation:gpopIn .25s ease}
+.gpop[hidden]{display:none}
+.gpop-caja{position:relative;width:min(460px,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--crema);border-radius:22px;padding:28px 24px 22px;box-shadow:0 30px 70px -20px rgba(0,0,40,.5);animation:gpopSube .35s cubic-bezier(.2,.8,.2,1)}
+.gpop .cerrar{position:absolute;top:12px;right:12px}
+.gpop-ok{font:700 12px var(--s);text-transform:uppercase;letter-spacing:.1em;color:#2f7a3a;margin:0 0 10px}
+.gpop h3{font:400 clamp(26px,6vw,34px)/1 var(--g);text-transform:uppercase;color:var(--azul);margin:0 40px 6px 0}
+.gpop-sub{margin:0 0 14px;font-size:15px}
+.gpop-acc{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:18px}
+.gpop-acc .btn{width:100%;justify-content:center}
+.gpop-no{background:none;border:0;color:var(--negro);text-decoration:underline;font:500 14px var(--s);cursor:pointer;padding:6px}
+.gilda{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;padding:10px 0}
+.gilda + .gilda{border-top:1px solid rgba(0,0,238,.15)}
+.gilda img{width:56px;height:64px;object-fit:contain}
+.gilda-txt{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.gilda-txt span{font-size:13px;opacity:.7}
+.gilda .cant button:disabled{opacity:.3;cursor:default}
+body.sin-scroll{overflow:hidden}
+@keyframes gpopIn{from{opacity:0}}
+@keyframes gpopSube{from{transform:translateY(30px);opacity:0}}

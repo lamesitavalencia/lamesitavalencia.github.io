@@ -3,8 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>La Mesita · Mercado de Jesús, Valencia</title>
-<meta name="description" content="Embutidos, quesos, vinos, vermut y miel en el Mercado de Jesús, Valencia. Cajitas para compartir o regalar: pídelas por WhatsApp y paga por adelantado con Bizum o en el puesto.">
+<title>La Mesita · Picadas y cajitas gourmet · Ultramarino, charcutería y quesos selectos en Valencia</title>
+<meta name="description" content="Ultramarino, charcutería y quesos selectos en el Mercado de Jesús (Patraix, Valencia): picadas, tablas de embutido y queso, cajitas gourmet para regalar y tablas a medida para eventos. Pide por WhatsApp y recoge en el puesto.">
+<link rel="canonical" href="https://lamesita.es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="La Mesita">
+<meta property="og:url" content="https://lamesita.es/">
+<meta property="og:title" content="La Mesita · Picadas y cajitas gourmet">
+<meta property="og:description" content="Ultramarino, charcutería y quesos selectos en el Mercado de Jesús, Valencia.">
+<meta property="og:image" content="https://lamesita.es/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El puesto de La Mesita en el Mercado de Jesús">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Store",
+ "@id": "https://lamesita.es/#negocio",
+ "name": "La Mesita",
+ "description": "Ultramarino, charcutería y quesos selectos en el Mercado de Jesús de Valencia. Picadas, tablas de embutido y queso, cajitas gourmet para regalar y tablas a medida para eventos.",
+ "url": "https://lamesita.es/",
+ "image": "https://lamesita.es/img/compartir.jpg",
+ "logo": "https://lamesita.es/img/logo-azul.svg",
+ "telephone": "+34665940987",
+ "email": "hola@lamesita.es",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Mercado de Jesús, Calle Jesús s/n, puestos 43 y 44",
+  "postalCode": "46007",
+  "addressLocality": "Valencia",
+  "addressRegion": "Valencia",
+  "addressCountry": "ES"
+ },
+ "areaServed": {
+  "@type": "City",
+  "name": "Valencia"
+ },
+ "openingHoursSpecification": [
+  {
+   "@type": "OpeningHoursSpecification",
+   "dayOfWeek": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+   ],
+   "opens": "08:00",
+   "closes": "14:30"
+  }
+ ],
+ "paymentAccepted": "Bizum, efectivo, tarjeta",
+ "currenciesAccepted": "EUR",
+ "priceRange": "€€",
+ "sameAs": [
+  "https://www.instagram.com/lamesita.valencia"
+ ],
+ "makesOffer": [
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Product",
+    "name": "Cajitas gourmet para regalar"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Product",
+    "name": "Tablas de embutido y queso"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Product",
+    "name": "Tablas a medida para eventos"
+   }
+  },
+  {
+   "@type": "Offer",
+   "itemOffered": {
+    "@type": "Product",
+    "name": "La bolsita de productos del puesto"
+   }
+  }
+ ]
+}
+</script>
 <meta name="theme-color" content="#0000EE">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/estilos.css">
@@ -15,10 +104,11 @@
   <a href="#inicio" class="logo" aria-label="La Mesita, inicio"><span class="logo-m"></span></a>
   <nav class="menu" aria-label="Principal">
     <a href="#nosotros">Nosotros</a>
-    <a href="#cajitas">Cajitas</a>
-    <a href="#tablitas">Tablitas</a>
+    <a href="#cajitas">Las cajitas</a>
+    <a href="#tablitas">Las tablitas</a>
     <a href="#brindis">El brindis</a>
     <a href="#bolsita">La bolsita</a>
+    <a href="#evento">Tu evento</a>
     <a href="#visitanos">Contacto</a>
   </nav>
   <button class="btn-menu" id="abrirMenu" aria-label="Abrir el menú" aria-expanded="false" aria-controls="menuMovil"><span></span><span></span><b class="burbuja" id="burbuja" hidden>0</b></button>
@@ -28,10 +118,11 @@
 <nav class="menu-movil" id="menuMovil" aria-label="Menú" hidden>
   <button class="menu-cesta" id="menuCesta" type="button">Tu cestita <b id="contadorMovil">0</b></button>
   <a href="#nosotros">Nosotros</a>
-  <a href="#cajitas">Cajitas</a>
-  <a href="#tablitas">Tablitas</a>
+  <a href="#cajitas">Las cajitas</a>
+  <a href="#tablitas">Las tablitas</a>
   <a href="#brindis">El brindis</a>
   <a href="#bolsita">La bolsita</a>
+  <a href="#evento">Tu evento</a>
   <a href="#visitanos">Contacto</a>
   <p class="menu-movil-pie">Mercado de Jesús · Puestos 43 y 44 · Valencia</p>
 </nav>
@@ -44,13 +135,13 @@
     <h1 class="pila" aria-label="Los grandes momentos caben en una mesita">
       <span class="ln ln1" data-lado="-1"><span>Los grandes</span></span>
       <span class="ln ln2" data-lado="1"><span>momentos</span></span>
-      <span class="ln ln3" data-lado="-1"><span>caben en una</span></span>
+      <span class="ln ln3" data-lado="-1"><span><span class="p1">caben</span> <span class="p2">en una</span></span></span>
       <span class="ln ln4" data-lado="1"><span>mesita</span></span>
     </h1>
     <div class="portada-pie"><a href="#cajitas" class="btn btn-crema">Disfruta sin complicaciones</a></div>
   </div>
   <div class="tabla-zona" aria-hidden="true">
-    <img class="tabla" src="img/fotos/jamon-plato.webp" alt="">
+    <img class="tabla" src="img/fotos/jamon-plato.webp" alt="Plato de jamón cortado a mano de La Mesita, en el Mercado de Jesús de Valencia">
   </div>
 </section>
 
@@ -79,9 +170,8 @@
 </section>
 
 <!-- 3b · GALERÍA DEL PUESTO -->
-<section class="galeria" id="puesto" data-tema="crema" aria-label="Fotos del puesto">
-  <div class="galeria-cabeza"><div><h2>El puesto</h2><p>Mercado de Jesús · puestos 43 y 44</p></div><div class="tira-flechas"><button type="button" id="tiraAnt" aria-label="Fotos anteriores">←</button><button type="button" id="tiraSig" aria-label="Más fotos">→</button></div></div>
-  <div class="tira"><div class="tira-pista" id="tira"></div></div>
+<section class="puesto-grande" id="puesto" data-tema="crema" aria-label="El puesto de La Mesita">
+  <figure><img src="img/fotos/puesto-grande.webp" width="1600" height="1125" loading="lazy" alt="El puesto de La Mesita en el Mercado de Jesús de Valencia, con el mostrador de embutidos, quesos y vinos"></figure>
 </section>
 
 <!-- 4 · CAJITAS -->
@@ -101,6 +191,29 @@
     </figure>
   </div>
   <div class="fichas" id="listaCajitas"></div>
+</section>
+
+<!-- 5 · CÓMO PEDIR (mosaico de texturas) -->
+<section class="mosaico" id="como" data-tema="crema">
+  <div class="mosaico-fijo">
+    <div class="teselas">
+      <div class="tesela"><img src="img/texturas/queso-curado.webp" alt=""></div>
+      <div class="tesela"><img src="img/texturas/jamon.webp" alt=""></div>
+      <div class="tesela"><img src="img/texturas/aceitunas.webp" alt=""></div>
+      <div class="tesela"><img src="img/texturas/salchichon.webp" alt=""></div>
+      <div class="tesela"><img src="img/texturas/queso-azul.webp" alt=""></div>
+      <div class="tesela"><img src="img/texturas/tomates.webp" alt=""></div>
+    </div>
+    <article class="cartel" id="cartel">
+      <span class="celo c-1"></span><span class="celo c-2"></span>
+      <h2>Cómo pedir</h2>
+      <ol class="pasos">
+        <li><b>1</b><div><h3>Elige tu cajita</h3><p>Escoge vino y miel, y añade una mermelada artesana si te apetece.</p></div></li>
+        <li><b>2</b><div><h3>Mándanos el pedido</h3><p>Se abre WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo.</p></div></li>
+        <li><b>3</b><div><h3>Recoge y disfruta</h3><p>Te confirmamos el pedido por WhatsApp y te lo tenemos listo en el puesto el día que elijas.</p></div></li>
+      </ol>
+    </article>
+  </div>
 </section>
 
 <!-- 4c · LAS TABLITAS -->
@@ -145,27 +258,19 @@
   <div class="pie-boton"><a class="btn btn-azul" id="bolsaPedir" href="https://wa.me/34665940987?text=%C2%A1Hola%2C%20La%20Mesita%21%20Me%20gustar%C3%ADa%20encargar%20una%20bolsita.%20%C2%BFMe%20ayud%C3%A1is%20a%20montarla%3F" target="_blank" rel="noopener">Encarga tu bolsita</a></div>
 </section>
 
-<!-- 5 · CÓMO PEDIR (mosaico de texturas) -->
-<section class="mosaico" id="como" data-tema="crema">
-  <div class="mosaico-fijo">
-    <div class="teselas">
-      <div class="tesela"><img src="img/texturas/queso-curado.webp" alt=""></div>
-      <div class="tesela"><img src="img/texturas/jamon.webp" alt=""></div>
-      <div class="tesela"><img src="img/texturas/aceitunas.webp" alt=""></div>
-      <div class="tesela"><img src="img/texturas/salchichon.webp" alt=""></div>
-      <div class="tesela"><img src="img/texturas/queso-azul.webp" alt=""></div>
-      <div class="tesela"><img src="img/texturas/tomates.webp" alt=""></div>
-    </div>
-    <article class="cartel" id="cartel">
-      <span class="celo c-1"></span><span class="celo c-2"></span>
-      <h2>Cómo pedir</h2>
-      <ol class="pasos">
-        <li><b>1</b><div><h3>Elige tu cajita</h3><p>Escoge vino y miel, y añade una mermelada artesana si te apetece.</p></div></li>
-        <li><b>2</b><div><h3>Mándanos el pedido</h3><p>Se abre WhatsApp con tu pedido ya escrito. Solo tienes que enviarlo.</p></div></li>
-        <li><b>3</b><div><h3>Paga y recoge</h3><p>Paga por adelantado por Bizum (pon tu nombre y el día de recogida en el concepto), o en el puesto en efectivo o con tarjeta. Con el pago recibido, tu pedido queda confirmado.</p></div></li>
-      </ol>
-    </article>
-  </div>
+<!-- 4f · TU EVENTO -->
+<section class="evento" id="evento" data-tema="azul">
+  <h2>Tu evento</h2>
+  <p class="ev-kicker">Bodas · cumpleaños · comidas de empresa · bautizos · inauguraciones</p>
+  <span class="ilu i-amigos ev-ilu" aria-hidden="true"></span>
+  <p class="ev-entradilla">Llevamos La Mesita a tu celebración. Montamos tablas hechas a medida para cualquier evento, grande o pequeño, con el producto del puesto cortado al momento y presentado a mano. Tú nos cuentas cómo lo imaginas y nosotros lo hacemos realidad.</p>
+  <ol class="ev-claves">
+    <li><span>01</span><h3>Tu presupuesto</h3><p>Nos dices cuánto quieres invertir y preparamos una propuesta que le saque el máximo partido.</p></li>
+    <li><span>02</span><h3>Tus invitados</h3><p>Calculamos las cantidades según cuántos seáis, para que no falte de nada y no sobre de más.</p></li>
+    <li><span>03</span><h3>Tu estética</h3><p>Rústica, elegante, colorida o sencilla: adaptamos el montaje y la presentación al estilo de tu evento.</p></li>
+  </ol>
+  <div class="pie-boton"><a class="btn btn-crema" id="eventoPedir" href="https://wa.me/34665940987" target="_blank" rel="noopener">Cuéntanos tu evento</a></div>
+  <p class="ev-nota">Te respondemos por WhatsApp con una propuesta a medida.</p>
 </section>
 
 </main>
@@ -227,6 +332,20 @@
 
 <!-- CESTA -->
 <div class="velo" id="velo" hidden></div>
+<div class="gpop" id="gpop" hidden role="dialog" aria-modal="true" aria-labelledby="gpopTit">
+  <div class="gpop-caja">
+    <button class="cerrar" type="button" data-gpop-no aria-label="Cerrar">✕</button>
+    <p class="gpop-ok">✓ Tablita añadida a tu cestita</p>
+    <h3 id="gpopTit">¿Le añadimos unas gildas?</h3>
+    <p class="gpop-sub">El acompañamiento perfecto para tu tablita.</p>
+    <div id="gildasLista"></div>
+    <div class="gpop-acc">
+      <button class="btn btn-azul" type="button" id="gpopSi">Añadir y ver mi cestita</button>
+      <button class="gpop-no" type="button" data-gpop-no>No, gracias</button>
+    </div>
+  </div>
+</div>
+
 <aside class="cesta" id="cesta" aria-label="Tu cestita" aria-hidden="true">
   <div class="cesta-cabeza"><h2>Tu cestita</h2><button class="cerrar" id="cerrarCesta" aria-label="Cerrar la cestita">✕</button></div>
   <div class="cesta-scroll">
@@ -252,18 +371,13 @@
   <div class="cesta-pie" id="cestaPie">
     <p class="total">Total <b id="cTotal">0€</b></p>
     <button class="btn btn-azul btn-ancho" id="enviarPedido">Confirmar pedido por WhatsApp</button>
-    <p class="pago-info">Se paga por adelantado: por Bizum, o en el puesto en efectivo o con tarjeta. El pedido se confirma al recibir el pago.</p>
+    <p class="pago-info">El pedido se confirma al recibir el pago. Te indicamos cómo pagar por WhatsApp.</p>
   </div>
   <div class="cesta-ok" id="cestaOk" hidden>
     <h3>¡Gracias!</h3>
     <p>Si WhatsApp no se ha abierto, <a id="okEnlace" href="#" target="_blank" rel="noopener">pulsa aquí para enviarlo</a>.</p>
-    <div class="bizum">
-      <p>Haz un <b>Bizum</b> de <b id="okTotal"></b> al</p>
-      <p class="bizum-num" id="okBizum"></p>
-      <p>con el concepto <b id="okConcepto"></b></p>
-      <button class="btn btn-linea" id="copiarBizum">Copiar número</button>
-    </div>
-    <p class="pago-info">Tu pedido queda confirmado cuando recibimos el pago. También puedes pagarlo antes en el puesto, en efectivo o con tarjeta.</p>
+    <p class="pago-info">Te contestamos por WhatsApp para confirmar tu pedido y decirte cómo pagarlo.</p>
+    <span hidden><b id="okTotal"></b><span id="okBizum"></span><b id="okConcepto"></b><button id="copiarBizum"></button></span>
     <button class="btn btn-azul btn-ancho" id="nuevoPedido">Hecho</button>
   </div>
 </aside>

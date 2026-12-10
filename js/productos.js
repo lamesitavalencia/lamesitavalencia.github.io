@@ -98,6 +98,12 @@ window.LM = {
     }
   ],
 
+  /* Gildas: se añaden desde la cestita, antes de pedir */
+  gildas: [
+    { id: "gilda-cecina", nombre: "Gilda de cecina y queso", precio: 1.30, foto: "img/fotos/gilda-cecina.webp" },
+    { id: "gilda-anchoa", nombre: "Gilda de anchoa", precio: 1.10, foto: "img/fotos/gilda-anchoa.webp" }
+  ],
+
   /* Las tablitas (se piden igual que las cajitas, desde la cestita) */
   /* disponible: false = sale como "Próximamente" y no se puede pedir.
      anotaciones: etiquetas sobre la foto (x, y en % de la foto; lado izq/der). */
@@ -128,14 +134,25 @@ window.LM = {
     {
       id: "tablita-2",
       nombre: "Tablita nº 2",
-      disponible: false,
-      precio: null,
-      peso: "",
+      disponible: true,
+      precio: 37,
+      peso: "1,1 kg",
       color: "#A1312C", tinta: "#F9F2DE",
-      foto: "",
-      entradilla: "Muy pronto, una segunda tablita. Si quieres que te avisemos, escríbenos por WhatsApp.",
-      lleva: [],
-      anotaciones: []
+      foto: "img/fotos/tablita-2.webp",
+      entradilla: "Ibéricos, jamón y cuatro quesos muy distintos, montados a mano con rosas de embutido. Perfecta para el centro de la mesa.",
+      lleva: ["Jamón serrano", "Lomo ibérico", "Salchichón ibérico", "Chorizo ibérico", "Queso de oveja con ajo negro",
+        "Queso de oveja con pesto", "Queso Gouda", "Queso semicurado de mezcla", "Tomate seco"],
+      anotaciones: [
+        { t: "Salchichón ibérico", x: 40, y: 27, lado: "izq" },
+        { t: "Jamón serrano", x: 22, y: 33, lado: "izq" },
+        { t: "Oveja con ajo negro", x: 14, y: 52, lado: "izq" },
+        { t: "Oveja con pesto", x: 30, y: 67, lado: "izq" },
+        { t: "Gouda", x: 38, y: 13, lado: "izq" },
+        { t: "Lomo ibérico", x: 65, y: 13, lado: "der" },
+        { t: "Semicurado de mezcla", x: 76, y: 30, lado: "der" },
+        { t: "Tomate seco", x: 90, y: 55, lado: "der" },
+        { t: "Chorizo ibérico", x: 55, y: 70, lado: "der" }
+      ]
     }
   ],
 

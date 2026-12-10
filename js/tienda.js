@@ -188,23 +188,33 @@
     }).join("");
   }
 
+  /* ---------- tu evento: WhatsApp con un guion para rellenar ---------- */
+  const evBtn = $("#eventoPedir");
+  if (evBtn) evBtn.href = "https://wa.me/" + A.whatsapp + "?text=" + encodeURIComponent(
+    "¡Hola, La Mesita! Me gustaría organizar un evento con vosotros.\n\nTipo de evento: \nFecha: \nNúmero de invitados: \nPresupuesto aproximado: \nEstilo que me gustaría: ");
+
   /* ---------- galería del puesto: se desliza con el dedo (o con las flechas) ---------- */
   const tira = $("#tira");
   if (tira) {
     const fotos = (D.fotosPuesto || []).filter((v) => v.src);
     tira.innerHTML = fotos.map((v) =>
       `<figure class="tira-item" style="aspect-ratio:${esc(v.formato || "4/5")}"><img src="${esc(v.src)}" alt="${esc(v.alt || "")}" loading="lazy"></figure>`).join("");
+    /* con ratón también se puede arrastrar */
     const caja = tira.parentElement;
-    const paso = () => Math.max(260, caja.clientWidth * 0.8);
-    $("#tiraAnt").addEventListener("click", () => caja.scrollBy({ left: -paso(), behavior: "smooth" }));
-    $("#tiraSig").addEventListener("click", () => caja.scrollBy({ left: paso(), behavior: "smooth" }));
-    const flechas = () => {
-      $("#tiraAnt").disabled = caja.scrollLeft < 8;
-      $("#tiraSig").disabled = caja.scrollLeft + caja.clientWidth > caja.scrollWidth - 8;
-    };
-    caja.addEventListener("scroll", flechas, { passive: true });
-    window.addEventListener("resize", flechas);
-    setTimeout(flechas, 300);
+    let x0 = null, s0 = 0, movido = false;
+    caja.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      x0 = e.clientX; s0 = caja.scrollLeft; movido = false;
+      caja.classList.add("arrastrando");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (x0 === null) return;
+      const d = e.clientX - x0; if (Math.abs(d) > 4) movido = true;
+      caja.scrollLeft = s0 - d;
+    });
+    window.addEventListener("pointerup", () => { if (x0 === null) return; x0 = null; caja.classList.remove("arrastrando"); });
+    caja.addEventListener("click", (e) => { if (movido) { e.preventDefault(); e.stopPropagation(); } }, true);
+    caja.addEventListener("dragstart", (e) => e.preventDefault());
   }
 
   /* ---------- ventana de configuración ---------- */
@@ -352,7 +362,7 @@
       const t0 = tab();
       $("#tCant").textContent = tN;
       $("#tMenos").disabled = tN <= 1;
-      if (!t0.disponible) { $("#tPrecio").textContent = "—"; $("#tPrecioNota").textContent = "próximamente"; return; }
+      if (!t0.disponible || t0.precio == null) { $("#tPrecio").textContent = "—"; $("#tPrecioNota").textContent = t0.disponible ? "precio pendiente" : "próximamente"; return; }
       $("#tPrecio").textContent = euros(tUnidad() * tN);
       $("#tPrecioNota").textContent = tN > 1 ? `${tN} tablitas · ${euros(tUnidad())} c/u` : (tPate.checked ? "con paté de pato" : "lista para servir");
     };
@@ -367,8 +377,9 @@
       $("#tLleva").innerHTML = (t0.lleva || []).map((x) => `<li>${esc(x)}</li>`).join("");
       $("#tPeso").textContent = t0.peso || "—";
       const sec = $("#tablitas"); sec.classList.toggle("t2-off", !t0.disponible);
-      tPate.disabled = !t0.disponible;
-      $("#tAnadir").disabled = !t0.disponible;
+      const pedible = t0.disponible && t0.precio != null;
+      tPate.disabled = !pedible;
+      $("#tAnadir").disabled = !pedible;
       $("#tAnadir").textContent = t0.disponible ? "Añadir a la cestita" : "Muy pronto";
       tPintarPrecio();
     };
@@ -380,12 +391,12 @@
     $("#tMas").addEventListener("click", () => { tN = Math.min(20, tN + 1); tPintarPrecio(); });
     $("#tMenos").addEventListener("click", () => { tN = Math.max(1, tN - 1); tPintarPrecio(); });
     $("#tAnadir").addEventListener("click", () => {
-      const t0 = tab(); if (!t0.disponible) return;
+      const t0 = tab(); if (!t0.disponible || t0.precio == null) return;
       cesta.push({ id: t0.id, nombre: t0.nombre, color: t0.color, tinta: t0.tinta, det: [],
         extras: tPate.checked ? [`${pate.nombre} +${euros(pate.precio)}`] : [], precio: tUnidad(), cant: tN });
       guardar(); pintarCesta();
       const b = $("#abrirCesta"); b.classList.remove("salta"); void b.offsetWidth; b.classList.add("salta");
-      abrirCesta();
+      abrirGildas();
       tN = 1; tPate.checked = false; tPintarPrecio();
     });
     tPintar();
@@ -417,6 +428,39 @@
       </div></li>`).join("");
     $("#cTotal").textContent = euros(totalCesta());
   }
+  /* gildas: ventana que sale al añadir una tablita, antes de ir a la cestita */
+  const gSel = {};
+  function pintarGildas() {
+    $("#gildasLista").innerHTML = (D.gildas || []).map((g) => {
+      const n = gSel[g.id] || 0;
+      return `<div class="gilda"><img src="${esc(g.foto)}" alt="" loading="lazy"><div class="gilda-txt"><b>${esc(g.nombre)}</b><span>${euros(g.precio)} la unidad</span></div>
+        <div class="cant"><button type="button" data-gmenos="${esc(g.id)}" aria-label="Una gilda menos"${n ? "" : " disabled"}>−</button><span>${n}</span><button type="button" data-gmas="${esc(g.id)}" aria-label="Una gilda más">+</button></div></div>`;
+    }).join("");
+    const tot = (D.gildas || []).reduce((s, g) => s + (gSel[g.id] || 0) * g.precio, 0);
+    $("#gpopSi").textContent = tot ? `Añadir ${euros(tot)} y ver mi cestita` : "Ver mi cestita";
+  }
+  function abrirGildas() {
+    if (!D.gildas || !D.gildas.length) return abrirCesta();
+    D.gildas.forEach((g) => (gSel[g.id] = 0));
+    pintarGildas(); $("#gpop").hidden = false; document.body.classList.add("sin-scroll");
+  }
+  function cerrarGildas(anadir) {
+    if (anadir) D.gildas.forEach((g) => {
+      const n = gSel[g.id] || 0; if (!n) return;
+      const i = cesta.findIndex((x) => x.id === g.id);
+      if (i >= 0) cesta[i].cant += n;
+      else cesta.push({ id: g.id, nombre: g.nombre, color: "#6E6C26", tinta: "#F9F2DE", det: [], extras: [], precio: g.precio, cant: n });
+    });
+    $("#gpop").hidden = true; document.body.classList.remove("sin-scroll");
+    guardar(); pintarCesta(); abrirCesta();
+  }
+  $("#gpop").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-gmas],[data-gmenos]");
+    if (b) { const id = b.dataset.gmas || b.dataset.gmenos; gSel[id] = Math.max(0, (gSel[id] || 0) + (b.dataset.gmas ? 1 : -1)); pintarGildas(); return; }
+    if (e.target.closest("[data-gpop-no]") || e.target === e.currentTarget) cerrarGildas(false);
+  });
+  $("#gpopSi").addEventListener("click", () => cerrarGildas(true));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#gpop").hidden) cerrarGildas(false); });
   $("#cestaLista").addEventListener("click", (e) => {
     const t = e.target;
     if (t.dataset.mas) cesta[+t.dataset.mas].cant++;
@@ -464,7 +508,9 @@
       `*Total: ${total}*\n` +
       `Recogida: ${fechaBonita(dia)}, en el puesto (Mercado de Jesús)` +
       (para ? `\nEs para: ${para}` : "") +
-      `\n\nPagaré por Bizum al ${A.bizum} con el concepto "${concepto}", o en el puesto.\n\n¡Muchas gracias!`;
+      `
+
+¡Muchas gracias!`;
     const url = "https://wa.me/" + A.whatsapp + "?text=" + encodeURIComponent(msg);
 
     $("#okTotal").textContent = total;
@@ -555,9 +601,11 @@
       const p = clamp(-r.top / (r.height - vh));
       /* entrada suave: cada foto aparece con un fundido, una detrás de otra */
       const orden = [0, 4, 2, 5, 1, 3];
+      const movil = innerWidth <= 900;
       teselas.forEach((t, i) => {
+        if (movil) { t.style.opacity = "1"; t.style.transform = "none"; return; }
         const pr = -r.top / (r.height - vh);
-        const k = clamp((pr + 0.22 - orden[i] * 0.035) / 0.16);
+        const k = clamp((pr + 0.62 - orden[i] * 0.05) / 0.2);
         const e = k * k * (3 - 2 * k);
         t.style.opacity = e.toFixed(3);
         t.style.transform = `scale(${(1.06 - e * 0.06).toFixed(3)})`;
@@ -566,8 +614,8 @@
       const eq = 1 - Math.pow(1 - q, 3);
       const sale = clamp((p - 0.62) / 0.2);
       const es = sale * sale * (3 - 2 * sale);
-      cartel.style.transform = `translateY(${(((1 - eq) * 110) - es * 40).toFixed(1)}vh)`;
-      cartel.style.opacity = (1 - es).toFixed(2);
+      cartel.style.transform = `translateY(${((1 - eq) * 110).toFixed(1)}vh)`;
+      cartel.style.opacity = "1";
     }
 
     /* fichas: la que queda debajo se encoge y oscurece un poco */
