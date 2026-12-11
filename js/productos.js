@@ -153,6 +153,23 @@ window.LM = {
         { t: "Tomate seco", x: 90, y: 55, lado: "der" },
         { t: "Chorizo ibérico", x: 55, y: 70, lado: "der" }
       ]
+    },
+    {
+      id: "tablita-propia",
+      nombre: "Tu propia tablita",
+      propia: true,
+      disponible: true,
+      precio: null,
+      color: "#0000EE", tinta: "#F9F2DE",
+      foto: "",
+      entradilla: "¿Sin pesto, con más jamón, solo quesos…? Cada mesa es distinta, tu tablita también puede serlo. Elige tus productos favoritos y nosotros la montamos.",
+      tamanos: ["Pequeña", "Grande"],
+      /* lo que se puede elegir para la tablita propia (se puede cambiar libremente) */
+      productos: {
+        "Embutidos": ["Jamón serrano", "Lomo ibérico", "Chorizo ibérico", "Salchichón ibérico", "Cecina"],
+        "Quesos": ["Queso brie", "Queso de trufa", "Queso de ajo negro", "Queso de oveja con pesto", "Queso Gouda", "Queso semicurado de mezcla", "Rulo de cabra con papaya", "Rulo de cabra con piña", "Bolitas de cabra rellenas de higo"],
+        "Para acompañar": ["Tomate seco", "Mermelada artesanal", "Perlas de higo", "Paté de pato", "Nueces", "Uvas", "Fresas", "Picos y crackers"]
+      }
     }
   ],
 

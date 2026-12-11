@@ -79,7 +79,7 @@
     mMenu.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarMenu(); });
     $("#menuCesta").addEventListener("click", () => { cerrarMenu(); abrirCesta(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
-    addEventListener("resize", () => { if (innerWidth > 900) cerrarMenu(); });
+    addEventListener("resize", () => { if (innerWidth > 1240) cerrarMenu(); });
   }
 
   /* ---------- la bolsita: arrastrar productos a la bolsa ---------- */
@@ -354,7 +354,8 @@
   if (tPate && D.tablitas && D.tablitas.length) {
     const pate = extraPorId("pate");
     let tSel = Math.max(0, D.tablitas.findIndex((x) => x.disponible));
-    let tN = 1;
+    let tN = 1, tTam = null;
+    const tElegidos = new Set();
     const tab = () => D.tablitas[tSel];
     const tUnidad = () => (tab().precio || 0) + (tPate.checked ? pate.precio : 0);
     $("#tElige").innerHTML = D.tablitas.map((x, i) =>
@@ -363,6 +364,7 @@
       const t0 = tab();
       $("#tCant").textContent = tN;
       $("#tMenos").disabled = tN <= 1;
+      if (t0.propia) { $("#tPrecio").textContent = "A medida"; $("#tPrecioNota").textContent = "te confirmamos el precio"; return; }
       if (!t0.disponible || t0.precio == null) { $("#tPrecio").textContent = "—"; $("#tPrecioNota").textContent = t0.disponible ? "precio pendiente" : "próximamente"; return; }
       $("#tPrecio").textContent = euros(tUnidad() * tN);
       $("#tPrecioNota").textContent = tN > 1 ? `${tN} tablitas · ${euros(tUnidad())} c/u` : (tPate.checked ? "con paté de pato" : "lista para servir");
@@ -373,10 +375,13 @@
       $("#tPlato").innerHTML = t0.foto
         ? `<img src="${esc(t0.foto)}" alt="${esc(t0.nombre)}">` + (t0.anotaciones || []).map((a) =>
             `<span class="anota ${a.lado}" style="--x:${a.x};--y:${a.y}"><i>${esc(a.t)}</i></span>`).join("")
-        : `<div class="t2-proximamente"><b>Próximamente</b><span>${esc(t0.nombre)}</span></div>`;
+        : t0.propia ? "" : `<div class="t2-proximamente"><b>Próximamente</b><span>${esc(t0.nombre)}</span></div>`;
       $("#tEntradilla").textContent = t0.entradilla || "";
       $("#tLleva").innerHTML = (t0.lleva || []).map((x) => `<li>${esc(x)}</li>`).join("");
       $("#tPeso").textContent = t0.peso || "—";
+      const propia = !!t0.propia;
+      $("#tablitas").classList.toggle("t2-modo-propia", propia);
+      $("#tPropia").hidden = !propia;
       const sec = $("#tablitas"); sec.classList.toggle("t2-off", !t0.disponible);
       const pedible = t0.disponible && t0.precio != null;
       tPate.disabled = !pedible;
@@ -388,11 +393,14 @@
       const b = e.target.closest("[data-tab]"); if (!b) return;
       tSel = +b.dataset.tab; tN = 1; tPate.checked = false; tPintar();
     });
+    $("#tPropiaPedir").href = "https://wa.me/" + A.whatsapp + "?text=" + encodeURIComponent(
+      "¡Hola, La Mesita! Me gustaría pedir mi propia tablita.\n\nTamaño (pequeña o grande): \nProductos que me gustaría: \nDía de recogida: ");
     tPate.addEventListener("change", tPintarPrecio);
     $("#tMas").addEventListener("click", () => { tN = Math.min(20, tN + 1); tPintarPrecio(); });
     $("#tMenos").addEventListener("click", () => { tN = Math.max(1, tN - 1); tPintarPrecio(); });
     $("#tAnadir").addEventListener("click", () => {
-      const t0 = tab(); if (!t0.disponible || t0.precio == null) return;
+      const t0 = tab();
+      if (!t0.disponible || t0.precio == null) return;
       cesta.push({ id: t0.id, nombre: t0.nombre, color: t0.color, tinta: t0.tinta, det: [],
         extras: tPate.checked ? [`${pate.nombre} +${euros(pate.precio)}`] : [], precio: tUnidad(), cant: tN });
       guardar(); pintarCesta();
@@ -421,13 +429,14 @@
     $("#cestaForm").hidden = vacia;
     $("#cestaPie").hidden = vacia;
     $("#cestaLista").innerHTML = cesta.map((it, i) => `<li class="item" style="--col:${esc(it.color)};--tin:${esc(it.tinta)}">
-      <div class="item-cab"><h3>${esc(it.nombre)}</h3><b>${euros(it.precio * it.cant)}</b></div>
+      <div class="item-cab"><h3>${esc(it.nombre)}</h3><b>${it.aConsultar ? "A consultar" : euros(it.precio * it.cant)}</b></div>
       ${it.det.length || it.extras.length ? `<p class="item-det">${[...it.det, ...it.extras].map(esc).join(" · ")}</p>` : ""}
       <div class="item-acc">
         <div class="cant"><button data-menos="${i}" aria-label="Quitar una">−</button><span>${it.cant}</span><button data-mas="${i}" aria-label="Añadir una">+</button></div>
         <button class="quitar" data-quitar="${i}">Quitar</button>
       </div></li>`).join("");
-    $("#cTotal").textContent = euros(totalCesta());
+    const med = cesta.some((x) => x.aConsultar), tt = totalCesta();
+    $("#cTotal").textContent = med ? (tt ? `${euros(tt)} + a medida` : "A confirmar") : euros(tt);
   }
   /* gildas: ventana que sale al añadir una tablita, antes de ir a la cestita */
   const gSel = {};
@@ -498,7 +507,7 @@
 
     const total = euros(totalCesta());
     const bloques = cesta.map((it) => {
-      let t = `*${it.cant > 1 ? it.cant + " × " : ""}${it.nombre.toUpperCase()}* (${euros(it.precio * it.cant)})`;
+      let t = `*${it.cant > 1 ? it.cant + " × " : ""}${it.nombre.toUpperCase()}* (${it.aConsultar ? "precio a confirmar" : euros(it.precio * it.cant)})`;
       if (it.det.length) t += `\n` + it.det.map((x) => `- ${x}`).join("\n");
       if (it.extras.length) t += `\nExtras:\n` + it.extras.map((x) => `- ${x.replace(/ \+([\d,]+€)$/, it.cant > 1 ? " (+$1 c/u)" : " (+$1)")}`).join("\n");
       return t;
@@ -506,7 +515,7 @@
     const para = $("#cPara").value.trim();
     const concepto = `${nombre} ${d}/${m}`;  /* nombre + día de recogida, fácil de reconocer en el Bizum */
     const msg = `¡Hola! Soy ${nombre}, he hecho este pedido en La Mesita:\n\n${bloques}\n\n` +
-      `*Total: ${total}*\n` +
+      `*Total: ${cesta.some((x) => x.aConsultar) ? (totalCesta() ? `${total} + tablita a medida (precio a confirmar)` : "a confirmar") : total}*\n` +
       `Recogida: ${fechaBonita(dia)}, en el puesto (Mercado de Jesús)` +
       (para ? `\nEs para: ${para}` : "") +
       `
